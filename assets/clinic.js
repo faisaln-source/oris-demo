@@ -54,9 +54,6 @@ if (!reduced) new IntersectionObserver(([e], o) => {
 }, { threshold: .4 }).observe(journey);
 journey.addEventListener('pointerenter', () => clearInterval(timer));
 
-// Reviews: duplicate cards so the loop is seamless
-const track = document.querySelector('.marquee-track');
-track.append(...[...track.children].map(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); return d; }));
 
 // Reveal sections on scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
