@@ -64,3 +64,12 @@ const menuBtn = document.querySelector('.menu-btn'), mainNav = document.querySel
 const setMenu = open => { menuBtn.setAttribute('aria-expanded', open); mainNav.classList.toggle('open', open); };
 menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
 mainNav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+// hero: grid spotlight follows the cursor
+(function(){var h=document.querySelector('.hero');if(!h||!matchMedia('(hover:hover)').matches)return;
+h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--mx',e.clientX-r.left+'px');h.style.setProperty('--my',e.clientY-r.top+'px');h.classList.add('lit')});
+h.addEventListener('pointerleave',function(){h.classList.remove('lit')});})();
+
+// hide floating WhatsApp button while the hero is on screen
+(function(){var h=document.querySelector('.hero'),f=document.querySelector('.float');if(!h||!f||!window.IntersectionObserver)return;
+new IntersectionObserver(function(e){f.classList.toggle('off',e[0].isIntersecting)},{threshold:.15}).observe(h);})();
